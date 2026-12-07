@@ -11,25 +11,35 @@
  */
 class Solution {
 public:
-vector<int>ans;
+bool ans = true;
+    TreeNode* prev = NULL;
+
+
 void hehe(TreeNode* root){
+    
     if(root==NULL){
         return ;
     }
-        hehe(root->left);
-        ans.push_back(root->val);
-        hehe(root->right);
-    
-        
-}
-    bool isValidBST(TreeNode* root) {
-        hehe(root);
-        for(int i=0;i<ans.size()-1;i++){
-            if(ans[i]>=ans[i+1]){
-                return false;
-            }
-           
+    hehe(root->left);
+        if(prev==NULL){
+            prev=root;
         }
-         return true;
+        else{
+            if(root->val<=prev->val){
+            ans=false;
+           
+            }
+             prev=root;
+        }
+        hehe(root->right);
+
+    
+   
+    }
+
+    bool isValidBST(TreeNode* root){
+       
+        hehe(root);
+        return ans;
     }
 };
